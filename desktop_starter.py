@@ -2,16 +2,16 @@
 
 def choose_message(winner, confidence, threshold):
     # STEP 1: Convert the decimal model score to a percentage.
-    score_percent = 0.0  # TODO 1: replace 0.0
+    score_percent = confidence*100  # TODO 1: replace 0.0
 
     # Provided: show the exact units used by our comparison.
     details = (f"Model score: {score_percent:.2f}%"
                f" | Minimum score: {threshold:.0f}%")
 
     # STEP 2: Decide when the app should ask for help.
-    if False:  # TODO 2: replace False
+    if score_percent < threshold:  # TODO 2: replace False
         # STEP 3: Use a cautious message instead of a guess.
-        decision = "TODO 3: write a cautious message."
+        decision = "Ask a human to check the result."
     else:
         decision = f"My guess: {winner}"
 
